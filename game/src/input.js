@@ -1,5 +1,5 @@
 /* Crashyard input — mouse + touch placement, drag-to-shove, drag-to-rotate
- * for planks, right-drag rope between two bodies, keyboard shortcuts. */
+ * for planks. With Rope armed, click two parts to tie them; keyboard shortcuts. */
 
 import { bodyAt } from './physics.js';
 
@@ -40,6 +40,7 @@ export function makeInput(canvas, hooks) {
     state.mouse.button = e.button;
     state.mouse.x = p.x; state.mouse.y = p.y;
     canvas.setPointerCapture(e.pointerId);
+    // Rope: armed tool, click body A then body B — no dragging involved.
     if (state.tool === 'rope') {
       const b = bodyAt(hooks.bodies(), p.x, p.y);
       if (b) {

@@ -131,12 +131,12 @@ export function setupChallenge(world, name) {
   const s = { name, targets: [], total: 0, done: false, message: '' };
 
   if (name === 'demolition') {
-    // A tower of crates and blocks on a platform, three red targets on top.
+    // A 3-wide tower of crates on a platform, three red targets on top.
     platform(world, 900, 520, 340);
     const baseY = 520;
     for (let row = 0; row < 3; row++) {
-      for (let i = 0; i < 3 - row; i++) {
-        const x = 820 + i * 56 + row * 28;
+      for (let i = 0; i < 3; i++) {
+        const x = 820 + i * 56;
         const y = baseY - 26 - row * 52;
         const b = spawnPart(world, row === 2 ? 'target' : 'crate', x, y);
         if (b && b.target) s.targets.push(b);
