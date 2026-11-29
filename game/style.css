@@ -1,0 +1,85 @@
+/* Crashyard — page chrome. Warm workshop palette, chunky toolbar, readable HUD. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; }
+body {
+  font-family: "Trebuchet MS", "Segoe UI", Verdana, sans-serif;
+  background: #1d2733; color: #eef2f5; overflow: hidden;
+}
+#app { display: flex; flex-direction: column; height: 100vh; }
+#topbar {
+  display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+  padding: 8px 14px; background: linear-gradient(#2b3a4a, #22303e);
+  border-bottom: 3px solid #f2a33c;
+}
+#brand { display: flex; flex-direction: column; line-height: 1.05; }
+#logo {
+  font-size: 26px; font-weight: 900; letter-spacing: 2px; color: #ffd166;
+  text-shadow: 0 2px 0 #7a4a00, 0 3px 6px rgba(0,0,0,.5);
+}
+#tagline { font-size: 11px; color: #9fb4c6; letter-spacing: 1px; }
+#toolbar { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; flex: 1; }
+.tool {
+  font: inherit; font-size: 13px; font-weight: 700; color: #f4f7fa;
+  background: linear-gradient(#46586c, #33465a); border: 1px solid #5b7189;
+  border-bottom-width: 3px; border-radius: 8px; padding: 7px 10px; cursor: pointer;
+}
+.tool:hover { background: linear-gradient(#556b82, #3d5268); }
+.tool:focus-visible, .challenge:focus-visible {
+  outline: 3px solid #ffd166; outline-offset: 1px;
+}
+.tool.selected {
+  background: linear-gradient(#f2a33c, #d97f16); color: #231300;
+  border-color: #ffcf7d;
+}
+.tool.action { background: linear-gradient(#2f7d4f, #22603c); border-color: #4da978; }
+.tool.action:hover { background: linear-gradient(#3a9660, #2a7046); }
+.tool.action.danger { background: linear-gradient(#a03a2e, #7c2a20); border-color: #d06a5a; }
+.sep { width: 2px; height: 26px; background: #4a5d71; margin: 0 4px; }
+.snap { font-size: 13px; color: #c8d6e2; display: flex; gap: 4px; align-items: center; }
+#hud { display: flex; gap: 14px; font-size: 14px; color: #c8d6e2; }
+#hud b { color: #ffd166; font-size: 16px; }
+#mid { display: flex; flex: 1; min-height: 0; }
+#panel {
+  width: 250px; flex: none; padding: 12px; overflow-y: auto;
+  background: #243241; border-right: 1px solid #3a4c60;
+}
+#panel h2 { font-size: 15px; letter-spacing: 2px; color: #ffd166; margin-bottom: 8px; }
+#panel h3 { font-size: 13px; color: #ffd166; margin: 12px 0 6px; }
+.challenge {
+  display: block; width: 100%; text-align: left; font: inherit; cursor: pointer;
+  background: #2e3f52; color: #eef2f5; border: 1px solid #4a5d71; border-radius: 10px;
+  padding: 9px 10px; margin-bottom: 8px;
+}
+.challenge:hover { border-color: #f2a33c; }
+.challenge.active { background: #3d2f16; border-color: #f2a33c; }
+.challenge b { display: block; font-size: 14px; margin-bottom: 2px; }
+.challenge span { font-size: 12px; color: #b9c9d8; line-height: 1.35; display: block; }
+#challenge-status { background: #1b2836; border: 1px solid #3a4c60; border-radius: 10px; padding: 10px; }
+#status-text { font-size: 13px; color: #c8d6e2; line-height: 1.45; }
+#status-bar { height: 10px; background: #101a26; border-radius: 5px; margin-top: 8px; overflow: hidden; }
+#status-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #f2a33c, #ffd166); transition: width .3s; }
+#status-result { font-size: 13px; font-weight: 700; color: #7ee2a0; min-height: 18px; margin-top: 6px; }
+#tips ul { list-style: none; font-size: 12.5px; color: #b9c9d8; line-height: 1.5; }
+#tips li { margin-bottom: 6px; padding-left: 14px; position: relative; }
+#tips li::before { content: "▸"; position: absolute; left: 0; color: #f2a33c; }
+#tips b { color: #ffd166; }
+#stage-wrap { flex: 1; position: relative; min-width: 0; background: #87b5d6; }
+#stage { width: 100%; height: 100%; display: block; cursor: crosshair; }
+#toast {
+  position: absolute; left: 50%; top: 14px; transform: translateX(-50%);
+  background: rgba(20,30,42,.92); color: #ffd166; font-weight: 700; font-size: 15px;
+  padding: 8px 16px; border-radius: 20px; border: 1px solid #f2a33c;
+  opacity: 0; pointer-events: none; transition: opacity .25s; white-space: nowrap;
+}
+#toast.show { opacity: 1; }
+#banner {
+  position: absolute; left: 50%; top: 42%; transform: translate(-50%,-50%) scale(.9);
+  font-size: 44px; font-weight: 900; letter-spacing: 3px; color: #ffd166;
+  text-shadow: 0 3px 0 #7a4a00, 0 6px 18px rgba(0,0,0,.6);
+  opacity: 0; pointer-events: none; transition: opacity .3s, transform .3s; text-align: center;
+}
+#banner.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+#foot {
+  display: flex; justify-content: space-between; gap: 12px; padding: 6px 14px;
+  font-size: 12px; color: #9fb4c6; background: #1b2836; border-top: 1px solid #3a4c60;
+}

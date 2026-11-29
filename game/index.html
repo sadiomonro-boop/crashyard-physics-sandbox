@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Crashyard — an original 2D physics sandbox: build towers, bridges and ramps, launch the wrecking ball, and smash the targets.">
+<title>Crashyard — Build, Launch &amp; Smash Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div id="brand">
+      <span id="logo">CRASHYARD</span>
+      <span id="tagline">build it &middot; launch it &middot; smash it</span>
+    </div>
+    <div id="toolbar" role="toolbar" aria-label="Build tools">
+      <button class="tool" data-tool="block" title="Wood block (B)">&#9632; Block</button>
+      <button class="tool" data-tool="plank" title="Wood plank (P)">&#8213; Plank</button>
+      <button class="tool" data-tool="ball" title="Steel ball (O)">&#9679; Ball</button>
+      <button class="tool" data-tool="wheel" title="Wheel (W)">&#8857; Wheel</button>
+      <button class="tool" data-tool="rope" title="Rope — click two bodies (R)">&#123; Rope</button>
+      <button class="tool" data-tool="bomb" title="Boom barrel (X)">&#10022; Barrel</button>
+      <button class="tool" data-tool="erase" title="Delete a part (Del)">&#10005; Erase</button>
+      <span class="sep"></span>
+      <button class="tool action" id="btn-launch" title="Launch the wrecking ball (L)">&#9654; Launch</button>
+      <button class="tool action" id="btn-demo" title="Build a demo tower + ramp">Demo Build</button>
+      <span class="sep"></span>
+      <button class="tool action" id="btn-pause" title="Pause / resume (Space)">&#10074;&#10074; Pause</button>
+      <button class="tool action" id="btn-slow" title="Slow motion (S)">&#189;&times; Slow-mo</button>
+      <button class="tool action" id="btn-reset" title="Clear the yard (C)">&#8635; Reset</button>
+      <label class="snap"><input type="checkbox" id="chk-snap" checked> Snap</label>
+    </div>
+    <div id="hud">
+      <span>Score <b id="hud-score">0</b></span>
+      <span>Parts <b id="hud-parts">0</b></span>
+      <span>Targets <b id="hud-targets">0/0</b></span>
+      <span id="hud-time">00:00</span>
+    </div>
+  </header>
+  <div id="mid">
+    <aside id="panel">
+      <h2>Challenges</h2>
+      <div id="challenge-list">
+        <button class="challenge active" data-challenge="demolition">
+          <b>1 &middot; Knock-Down</b>
+          <span>Smash every target crate off its perch. Fewest parts wins.</span>
+        </button>
+        <button class="challenge" data-challenge="bridge">
+          <b>2 &middot; Bridge the Gap</b>
+          <span>Span the canyon with planks &amp; rope, then roll the cart to the flag.</span>
+        </button>
+        <button class="challenge" data-challenge="flight">
+          <b>3 &middot; Sky Launch</b>
+          <span>Build a ramp, launch the cart off the cliff and land on the far pad.</span>
+        </button>
+        <button class="challenge" data-challenge="free">
+          <b>4 &middot; Free Play</b>
+          <span>No rules. Just build, break and rebuild.</span>
+        </button>
+      </div>
+      <div id="challenge-status">
+        <h3 id="status-title">Knock-Down</h3>
+        <p id="status-text">Build a tower or aim the wrecking ball, then hit Launch.</p>
+        <div id="status-bar"><div id="status-fill"></div></div>
+        <p id="status-result"></p>
+      </div>
+      <div id="tips">
+        <h3>How to play</h3>
+        <ul>
+          <li>Pick a tool, click the yard to place it. Drag to rotate a plank.</li>
+          <li>Drag a part to shove it. Right-drag a rope between two parts.</li>
+          <li>Wheels roll, ropes snap under too much force, barrels boom.</li>
+          <li>Keys: <b>B</b> block <b>P</b> plank <b>O</b> ball <b>W</b> wheel
+          <b>R</b> rope <b>X</b> barrel <b>L</b> launch <b>Space</b> pause.</li>
+        </ul>
+      </div>
+    </aside>
+    <main id="stage-wrap">
+      <canvas id="stage" width="1280" height="720"></canvas>
+      <div id="toast"></div>
+      <div id="banner"></div>
+    </main>
+  </div>
+  <footer id="foot">
+    <span>Crashyard — an original 2D physics sandbox. Custom engine: gravity, collisions, breakable joints.</span>
+    <span id="foot-hint">Click the yard to build &middot; Launch to smash</span>
+  </footer>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
